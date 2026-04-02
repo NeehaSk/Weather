@@ -1,53 +1,3 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <form id="form">
-        <input type="text" placeholder="Enter city Name" id="city"/>
-        <button>Search</button>
-    </form>  
-     <div id="result-container"></div>
-     <script>
-        const form=document.getElementById("form")
-        const city=document.getElementById("city")
-        const result=document.getElementById("result-container")
-        const apikey="a819a2bd5e56082f4e262e774a6dba18"
-        form.addEventListener("submit",(e)=>{
-            e.preventDefault()
-            let url=`https://api.openweathermap.org/data/2.5/weather?q=${city.value}&appid=${apikey}&units=metric`
-
-             fetch(url)
-             .then((res)=>{
-                console.log(res)
-                return res.json()
-             })
-             .then((res)=>{
-              console.log(res)
-              if(res.cod=="404"){
-              alert("city not found")
-              }
-              let {main,sys,name}=res
-              let weatherData={
-                name,country:sys.country,temp:main.temp
-              }
-              city.value=""
-              display(weatherData)
-             })
-            function display(weatherData){
-                console.log(weatherData)
-                result.innerHTML+=`
-                <div class="card">
-                    <p>City : ${weatherData.name}</p>
-                    <p>Temperature: ${weatherData.temp}</p>
-                    <p>Country : ${weatherData.country}</p>
-                    </div>`
-            } 
-            
-        })
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,166 +5,154 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WeatherApp</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
         :root {
-            --sky1: #0f2b5b;
-            --sky2: #1a4480;
-            --sky3: #1e5799;
             --accent: #38bdf8;
             --accent2: #7dd3fc;
             --gold: #fbbf24;
-            --card-bg: rgba(255,255,255,0.07);
-            --card-border: rgba(255,255,255,0.13);
-            --glass: rgba(255,255,255,0.05);
-            --text: #f0f8ff;
-            --muted: rgba(176,210,240,0.75);
+            --muted: rgba(176, 210, 240, 0.75);
             --danger: #f87171;
+            --card-border: rgba(255, 255, 255, 0.15);
+            --font-main: 'Outfit', 'Segoe UI', Arial, sans-serif;
+            --font-mono: 'Space Mono', 'Courier New', monospace;
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            font-family: 'Outfit', sans-serif;
-            min-height: 100vh;
-            color: var(--text);
-            overflow-x: hidden;
-            position: relative;
+        html, body {
+            min-height: 100%;
+            width: 100%;
         }
 
-        /* Sky background */
-        .sky-bg {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            background: linear-gradient(160deg, #05122b 0%, #0c2461 35%, #1a4480 65%, #1e6fa8 100%);
+        body {
+            font-family: var(--font-main);
+            color: #f0f8ff;
+            overflow-x: hidden;
+            background: #060f2a;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, #1a4480 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 90%, #0c3461 0%, transparent 60%),
+                linear-gradient(180deg, #060f2a 0%, #0d2150 40%, #1a4480 100%);
+            background-attachment: fixed;
         }
 
         /* Stars */
-        .stars {
+        body::before {
+            content: '';
             position: fixed;
             inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(circle 1.5px at 10% 8%, rgba(255,255,255,0.9) 0%, transparent 100%),
+                radial-gradient(circle 1px at 22% 14%, rgba(255,255,255,0.7) 0%, transparent 100%),
+                radial-gradient(circle 2px at 38% 6%, rgba(255,255,255,0.85) 0%, transparent 100%),
+                radial-gradient(circle 1px at 52% 11%, rgba(255,255,255,0.6) 0%, transparent 100%),
+                radial-gradient(circle 1.5px at 65% 4%, rgba(255,255,255,0.8) 0%, transparent 100%),
+                radial-gradient(circle 1px at 78% 9%, rgba(255,255,255,0.55) 0%, transparent 100%),
+                radial-gradient(circle 1.5px at 88% 16%, rgba(255,255,255,0.75) 0%, transparent 100%),
+                radial-gradient(circle 1px at 95% 7%, rgba(255,255,255,0.6) 0%, transparent 100%),
+                radial-gradient(circle 1px at 5% 22%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                radial-gradient(circle 1.5px at 44% 18%, rgba(255,255,255,0.65) 0%, transparent 100%),
+                radial-gradient(circle 1px at 72% 20%, rgba(255,255,255,0.45) 0%, transparent 100%),
+                radial-gradient(circle 1px at 16% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                radial-gradient(circle 1.5px at 90% 28%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                radial-gradient(circle 1px at 56% 25%, rgba(255,255,255,0.35) 0%, transparent 100%);
+        }
+
+        /* Glow blobs */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
             z-index: 1;
             background-image:
-                radial-gradient(1.5px 1.5px at 15% 12%, rgba(255,255,255,0.85) 0%, transparent 100%),
-                radial-gradient(1px 1px at 30% 5%, rgba(255,255,255,0.7) 0%, transparent 100%),
-                radial-gradient(2px 2px at 50% 20%, rgba(255,255,255,0.9) 0%, transparent 100%),
-                radial-gradient(1px 1px at 70% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 85% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
-                radial-gradient(1px 1px at 92% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
-                radial-gradient(1px 1px at 8% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 40% 3%, rgba(255,255,255,0.75) 0%, transparent 100%),
-                radial-gradient(1px 1px at 60% 18%, rgba(255,255,255,0.55) 0%, transparent 100%),
-                radial-gradient(1px 1px at 78% 30%, rgba(255,255,255,0.65) 0%, transparent 100%);
+                radial-gradient(ellipse 35% 12% at 15% 35%, rgba(56,189,248,0.08) 0%, transparent 80%),
+                radial-gradient(ellipse 28% 10% at 80% 55%, rgba(56,189,248,0.06) 0%, transparent 80%),
+                radial-gradient(ellipse 40% 15% at 50% 70%, rgba(14,165,233,0.05) 0%, transparent 80%);
         }
 
-        /* Floating clouds */
-        .clouds {
-            position: fixed;
-            inset: 0;
-            z-index: 2;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .cloud {
-            position: absolute;
-            border-radius: 50px;
-            background: rgba(255,255,255,0.06);
-            filter: blur(18px);
-        }
-
-        .c1 { width: 320px; height: 80px; top: 18%; left: -5%; animation: drift 28s linear infinite; }
-        .c2 { width: 220px; height: 60px; top: 40%; left: 110%; animation: drift 22s linear infinite reverse; opacity: 0.5; }
-        .c3 { width: 400px; height: 90px; top: 65%; left: -10%; animation: drift 35s linear infinite; opacity: 0.4; }
-        .c4 { width: 180px; height: 50px; top: 10%; left: 50%; animation: drift 18s linear infinite reverse; opacity: 0.6; }
-
-        @keyframes drift {
-            from { transform: translateX(-60px); }
-            to   { transform: translateX(60px); }
-        }
-
-        /* Main layout */
+        /* ── Layout ── */
         .app-wrapper {
             position: relative;
             z-index: 10;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 3rem 1.25rem 5rem;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 3.5rem 1.25rem 5rem;
         }
 
-        /* HERO */
+        /* ── Hero ── */
         .hero {
             text-align: center;
-            margin-bottom: 2.8rem;
+            margin-bottom: 3rem;
         }
 
         .hero-icon {
-            font-size: 4rem;
-            line-height: 1;
-            margin-bottom: 0.6rem;
             display: block;
-            filter: drop-shadow(0 0 20px rgba(251,191,36,0.5));
-            animation: floatIcon 4s ease-in-out infinite;
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            animation: floatY 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(251,191,36,0.45));
+            line-height: 1;
         }
 
-        @keyframes floatIcon {
-            0%, 100% { transform: translateY(0); }
-            50%       { transform: translateY(-8px); }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50%       { transform: translateY(-9px); }
         }
 
         .hero-title {
-            font-size: 3rem;
+            font-family: var(--font-main);
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
             font-weight: 800;
             letter-spacing: -1.5px;
+            color: #ffffff;
             line-height: 1;
-            color: #fff;
         }
 
-        .hero-title span {
-            color: var(--accent);
-        }
+        .hero-title .accent { color: var(--accent); }
 
         .hero-sub {
             margin-top: 0.5rem;
-            font-size: 0.9rem;
-            font-weight: 400;
+            font-size: 0.8rem;
+            font-weight: 500;
             color: var(--muted);
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             text-transform: uppercase;
         }
 
-        /* SEARCH BOX */
+        /* ── Search ── */
         .search-wrapper {
-            width: 100%;
-            max-width: 620px;
-            margin-bottom: 2.5rem;
+            max-width: 640px;
+            margin: 0 auto 2.5rem;
         }
 
         .search-shell {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1.5px solid rgba(255,255,255,0.2);
-            border-radius: 24px;
-            padding: 10px 10px 10px 24px;
             display: flex;
             align-items: center;
             gap: 10px;
+            background: rgba(13, 33, 80, 0.85);
+            border: 2px solid rgba(56,189,248,0.35);
+            border-radius: 999px;
+            padding: 8px 8px 8px 22px;
             transition: border-color 0.25s, box-shadow 0.25s;
+            box-shadow: 0 4px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.07);
         }
 
         .search-shell:focus-within {
             border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(56,189,248,0.18), 0 8px 40px rgba(0,0,0,0.35);
+            box-shadow: 0 0 0 4px rgba(56,189,248,0.15), 0 8px 40px rgba(0,0,0,0.4);
         }
 
-        .search-icon {
-            font-size: 1.15rem;
+        .search-icon-wrap {
+            font-size: 1.1rem;
             flex-shrink: 0;
-            opacity: 0.65;
+            opacity: 0.6;
+            line-height: 1;
         }
 
         .search-input {
@@ -223,55 +161,54 @@
             border: none !important;
             outline: none !important;
             box-shadow: none !important;
-            font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
-            font-weight: 500;
-            color: #fff !important;
+            font-family: var(--font-main) !important;
+            font-size: 0.97rem !important;
+            font-weight: 500 !important;
+            color: #ffffff !important;
             padding: 0 !important;
+            min-width: 0;
             caret-color: var(--accent);
         }
 
-        .search-input::placeholder { color: rgba(176,210,240,0.55); }
+        .search-input::placeholder { color: rgba(176,210,240,0.45) !important; }
 
         .btn-go {
-            background: linear-gradient(135deg, var(--accent), #0ea5e9);
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #0ea5e9, var(--accent));
             border: none;
-            border-radius: 16px;
-            padding: 0.65rem 1.5rem;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.9rem;
+            border-radius: 999px;
+            padding: 0.62rem 1.45rem;
+            font-family: var(--font-main);
+            font-size: 0.88rem;
             font-weight: 700;
             color: #fff;
-            letter-spacing: 0.4px;
-            cursor: pointer;
-            white-space: nowrap;
             display: flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
             transition: opacity 0.2s, transform 0.15s;
-            box-shadow: 0 4px 18px rgba(14,165,233,0.45);
-            flex-shrink: 0;
+            box-shadow: 0 4px 20px rgba(14,165,233,0.5);
+            white-space: nowrap;
         }
 
-        .btn-go:hover:not(:disabled) { opacity: 0.9; transform: scale(1.03); }
-        .btn-go:active:not(:disabled) { transform: scale(0.98); }
-        .btn-go:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-go:hover:not(:disabled) { opacity: 0.88; transform: scale(1.04); }
+        .btn-go:active:not(:disabled) { transform: scale(0.97); }
+        .btn-go:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-go .spinner-border { width: 14px; height: 14px; border-width: 2px; }
 
-        /* ERROR */
-        .error-toast {
+        /* ── Error ── */
+        #error-box {
             display: none;
-            background: rgba(248,113,113,0.15);
-            border: 1px solid rgba(248,113,113,0.35);
+            max-width: 640px;
+            margin: 0 auto 1.5rem;
+            background: rgba(248,113,113,0.12);
+            border: 1.5px solid rgba(248,113,113,0.35);
             border-radius: 14px;
-            padding: 0.75rem 1.1rem;
+            padding: 0.75rem 1.2rem;
             font-size: 0.88rem;
             font-weight: 500;
             color: #fca5a5;
             text-align: center;
-            margin-bottom: 1.5rem;
-            max-width: 620px;
-            width: 100%;
             animation: fadeUp 0.3s ease;
         }
 
@@ -280,240 +217,214 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* RESULTS */
-        .results-header {
+        /* ── Results header ── */
+        #results-header {
             display: none;
-            width: 100%;
             max-width: 900px;
+            margin: 0 auto 1.1rem;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1.1rem;
         }
 
         .results-label {
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            color: var(--muted);
+            color: rgba(176,210,240,0.55);
         }
 
         .badge-count {
-            background: rgba(56,189,248,0.18);
+            background: rgba(56,189,248,0.15);
             border: 1px solid rgba(56,189,248,0.3);
-            border-radius: 20px;
-            padding: 3px 12px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            font-family: 'Space Mono', monospace;
+            border-radius: 999px;
+            padding: 3px 13px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
             color: var(--accent);
         }
 
         .btn-clear {
             background: none;
-            border: 1px solid rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.14);
             border-radius: 8px;
             padding: 4px 12px;
-            font-size: 0.72rem;
-            font-family: 'Outfit', sans-serif;
-            color: var(--muted);
+            font-size: 0.7rem;
+            font-family: var(--font-main);
+            color: rgba(176,210,240,0.55);
             cursor: pointer;
-            transition: all 0.2s;
+            transition: border-color 0.2s, color 0.2s;
         }
 
         .btn-clear:hover { border-color: var(--danger); color: var(--danger); }
 
-        /* CARD GRID */
+        /* ── Card grid ── */
         #result-container {
-            width: 100%;
             max-width: 900px;
+            margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
             gap: 18px;
         }
 
+        /* ── Weather card ── */
         .card {
-            background: rgba(255,255,255,0.08);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.14);
-            border-radius: 24px;
-            padding: 0;
+            border-radius: 22px !important;
+            border: 1.5px solid var(--card-border) !important;
+            background: rgba(10, 25, 65, 0.92) !important;
             overflow: hidden;
-            animation: cardIn 0.4s cubic-bezier(.22,1,.36,1) both;
+            padding: 0 !important;
+            animation: cardIn 0.42s cubic-bezier(.22,1,.36,1) both;
             transition: transform 0.22s, box-shadow 0.22s;
-            position: relative;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.07);
         }
 
         .card:hover {
-            transform: translateY(-5px) scale(1.01);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+            transform: translateY(-5px) scale(1.015);
+            box-shadow: 0 18px 50px rgba(0,0,0,0.55);
         }
 
         @keyframes cardIn {
-            from { opacity: 0; transform: translateY(24px) scale(0.96); }
+            from { opacity: 0; transform: translateY(22px) scale(0.96); }
             to   { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* Card top band */
         .card-band {
-            padding: 1.4rem 1.5rem 1rem;
-            position: relative;
-        }
-
-        .card-band::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(14,165,233,0.04));
-            border-radius: 24px 24px 0 0;
-        }
-
-        .card-top-row {
+            padding: 1.3rem 1.5rem 0.9rem;
+            background: linear-gradient(135deg, rgba(56,189,248,0.14) 0%, rgba(14,165,233,0.03) 100%);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            position: relative;
+            gap: 10px;
         }
 
         .card-city {
-            font-size: 1.25rem;
+            font-family: var(--font-main);
+            font-size: 1.22rem;
             font-weight: 700;
-            color: #fff;
-            line-height: 1.1;
+            color: #ffffff;
             letter-spacing: -0.3px;
+            line-height: 1.1;
         }
 
         .card-country {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: rgba(56,189,248,0.15);
-            border: 1px solid rgba(56,189,248,0.25);
+            flex-shrink: 0;
+            background: rgba(56,189,248,0.14);
+            border: 1px solid rgba(56,189,248,0.28);
             border-radius: 8px;
             padding: 4px 10px;
-            font-size: 0.78rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
             font-weight: 700;
-            font-family: 'Space Mono', monospace;
             color: var(--accent2);
             letter-spacing: 0.5px;
-            flex-shrink: 0;
         }
 
-        /* Temp */
         .card-body-inner {
-            padding: 0.75rem 1.5rem 1.25rem;
-            position: relative;
+            padding: 1.1rem 1.5rem 1rem;
         }
 
         .temp-row {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            margin-bottom: 0.1rem;
         }
 
         .temp-num {
-            font-family: 'Space Mono', monospace;
-            font-size: 3.2rem;
+            font-family: var(--font-mono);
+            font-size: 3.1rem;
             font-weight: 700;
             line-height: 1;
-            color: #fff;
+            color: #ffffff;
             letter-spacing: -2px;
         }
 
-        .temp-deg {
-            font-size: 1.3rem;
+        .temp-unit {
+            font-family: var(--font-main);
+            font-size: 1.2rem;
             font-weight: 400;
-            color: var(--muted);
-            padding-bottom: 8px;
-            margin-left: 2px;
+            color: rgba(176,210,240,0.6);
+            margin-left: 3px;
+            padding-bottom: 6px;
         }
 
         .weather-emoji-big {
             font-size: 2.8rem;
             line-height: 1;
-            filter: drop-shadow(0 4px 12px rgba(251,191,36,0.35));
+            filter: drop-shadow(0 3px 10px rgba(251,191,36,0.3));
         }
 
-        /* Bottom strip */
         .card-footer-strip {
-            border-top: 1px solid rgba(255,255,255,0.09);
-            padding: 0.75rem 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding: 0.7rem 1.5rem;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
         }
 
         .stat-pill {
             font-size: 0.75rem;
-            color: var(--muted);
+            color: rgba(176,210,240,0.6);
+            font-family: var(--font-main);
         }
 
         .stat-pill strong {
             color: var(--gold);
-            font-family: 'Space Mono', monospace;
+            font-family: var(--font-mono);
             font-size: 0.78rem;
         }
 
         .card-time {
-            font-size: 0.68rem;
-            font-family: 'Space Mono', monospace;
-            color: rgba(176,210,240,0.45);
+            font-size: 0.66rem;
+            font-family: var(--font-mono);
+            color: rgba(176,210,240,0.35);
         }
 
-        /* EMPTY STATE */
+        /* ── Empty state ── */
         .empty-state {
             text-align: center;
-            padding: 5rem 2rem;
+            padding: 5rem 1rem;
         }
 
-        .empty-globe {
-            font-size: 3.5rem;
-            opacity: 0.4;
-            margin-bottom: 1rem;
+        .empty-state .empty-icon {
             display: block;
+            font-size: 3.2rem;
+            opacity: 0.35;
+            margin-bottom: 0.9rem;
         }
 
         .empty-state p {
             font-size: 0.88rem;
-            color: var(--muted);
+            color: rgba(176,210,240,0.45);
         }
 
-        /* Responsive */
+        /* ── Responsive ── */
         @media (max-width: 576px) {
-            .hero-title { font-size: 2.1rem; }
-            .search-shell { border-radius: 18px; padding: 8px 8px 8px 18px; }
+            .app-wrapper { padding: 2.5rem 1rem 4rem; }
             #result-container { grid-template-columns: 1fr; }
+            .search-shell { border-radius: 18px; padding: 8px 8px 8px 16px; }
+            .btn-go { padding: 0.6rem 1.1rem; }
         }
     </style>
 </head>
 <body>
-
-<!-- Background layers -->
-<div class="sky-bg"></div>
-<div class="stars"></div>
-<div class="clouds">
-    <div class="cloud c1"></div>
-    <div class="cloud c2"></div>
-    <div class="cloud c3"></div>
-    <div class="cloud c4"></div>
-</div>
 
 <div class="app-wrapper">
 
     <!-- Hero -->
     <div class="hero">
         <span class="hero-icon">🌤</span>
-        <div class="hero-title">Weather<span>App</span></div>
+        <div class="hero-title">Weather<span class="accent">App</span></div>
         <div class="hero-sub">Real-time global weather</div>
     </div>
 
-    <!-- Search -->
+    <!-- Search bar -->
     <div class="search-wrapper">
         <form id="form">
             <div class="search-shell">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon-wrap">🔍</span>
                 <input
                     type="text"
                     class="form-control search-input"
@@ -530,11 +441,11 @@
         </form>
     </div>
 
-    <!-- Error -->
-    <div class="error-toast" id="error-box"></div>
+    <!-- Error toast -->
+    <div id="error-box"></div>
 
     <!-- Results header -->
-    <div class="results-header" id="results-header">
+    <div id="results-header">
         <span class="results-label">Results</span>
         <div style="display:flex;align-items:center;gap:10px;">
             <span class="badge-count" id="results-count">0</span>
@@ -542,12 +453,12 @@
         </div>
     </div>
 
-    <!-- Cards -->
+    <!-- Card grid -->
     <div id="result-container"></div>
 
     <!-- Empty state -->
     <div class="empty-state" id="empty-state">
-        <span class="empty-globe">🌍</span>
+        <span class="empty-icon">🌍</span>
         <p>Search a city to see live weather data</p>
     </div>
 
@@ -582,7 +493,7 @@
     function setLoading(on) {
         searchBtn.disabled = on
         if (on) {
-            btnIcon.innerHTML = `<span class="spinner-border" role="status"></span>`
+            btnIcon.innerHTML = '<span class="spinner-border" role="status"></span>'
             btnText.textContent = "Fetching…"
         } else {
             btnIcon.textContent = "⚡"
@@ -600,7 +511,7 @@
         if (cardCount > 0) {
             resHeader.style.display = "flex"
             emptyState.style.display = "none"
-            resCount.textContent = `${cardCount} cit${cardCount === 1 ? "y" : "ies"}`
+            resCount.textContent = cardCount + " cit" + (cardCount === 1 ? "y" : "ies")
         } else {
             resHeader.style.display = "none"
             emptyState.style.display = "block"
@@ -622,10 +533,10 @@
             console.log(res)
             setLoading(false)
             if (res.cod == "404") {
-                showError(`⚠️  City "${city.value}" not found. Check spelling and try again.`)
+                showError('⚠️  City "' + city.value + '" not found. Check the spelling and try again.')
                 return
             }
-            let { main, sys, name } = res
+            let {main, sys, name} = res
             let weatherData = {
                 name, country: sys.country, temp: main.temp
             }
@@ -645,25 +556,25 @@
 
             const card = document.createElement("div")
             card.className = "card"
-            card.innerHTML = `
-                <div class="card-band">
-                    <div class="card-top-row">
-                        <div class="card-city">${weatherData.name}</div>
-                        <div class="card-country">🏳 ${weatherData.country}</div>
-                    </div>
-                </div>
-                <div class="card-body-inner">
-                    <div class="temp-row">
-                        <div>
-                            <span class="temp-num">${weatherData.temp.toFixed(1)}</span><span class="temp-deg">°C</span>
-                        </div>
-                        <span class="weather-emoji-big">${emoji}</span>
-                    </div>
-                </div>
-                <div class="card-footer-strip">
-                    <div class="stat-pill">Temperature &nbsp;<strong>${weatherData.temp.toFixed(1)}°C</strong></div>
-                    <div class="card-time">${now}</div>
-                </div>`
+            card.innerHTML =
+                '<div class="card-band">' +
+                    '<div class="card-city">' + weatherData.name + '</div>' +
+                    '<div class="card-country">🏳 ' + weatherData.country + '</div>' +
+                '</div>' +
+                '<div class="card-body-inner">' +
+                    '<div class="temp-row">' +
+                        '<div>' +
+                            '<span class="temp-num">' + weatherData.temp.toFixed(1) + '</span>' +
+                            '<span class="temp-unit">°C</span>' +
+                        '</div>' +
+                        '<span class="weather-emoji-big">' + emoji + '</span>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="card-footer-strip">' +
+                    '<div class="stat-pill">City: <strong>' + weatherData.name + '</strong></div>' +
+                    '<div class="card-time">' + now + '</div>' +
+                '</div>'
+
             result.prepend(card)
             updateUI()
         }
@@ -677,8 +588,3 @@
 </script>
 </body>
 </html>
-     </script>
-
-
-</body>
-</html> -->
